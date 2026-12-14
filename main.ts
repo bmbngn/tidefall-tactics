@@ -78,10 +78,10 @@ function capViolations(dir: string, caps: DossierCaps): string[] {
   return found;
 }
 
-// Screenshot plan (shots.json): 1-cover is a frozen mid-game battle on The
-// Drowning Market at tide 3 — flooded bridges, teal movement range, coral
-// target ring, initiative bar and the exact forecast panel in one frame, so
-// the drowning-board hook reads in two seconds. 2-maps shows all 12 campaign
-// maps with elevation previews, 3-boss the Mother of Tides telegraphing her
-// 3x3 slam, 4-roster the 8 classes and their synergy rules. All four are
-// real ?shot= states of the shipped game, frozen so nothing drifts.
+// Screenshot plan (shots.json, v2 visual hook): 1-cover is the finale moment —
+// Mother of Tides breaching beside the last gold hill at tide 4, red-hatched
+// tiles drowning next round, slam telegraphed, exact forecast open — so "the
+// sea eats the board" reads in two seconds. 2-maps shows all 12 campaign
+// maps, 3-boss the telegraphed 3x3 slam, 4-roster the 8 classes as hooded
+// figures with their synergy rules. All four are real ?shot= states of the
+// shipped game, frozen so nothing drifts.

@@ -4,11 +4,13 @@
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/bmbngn/tidefall-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 [![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/bmbngn/tidefall-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 
-**TIDEFALL — 12 drowning maps · 8 classes · 4 leviathan bosses · the tide rises every round.**
+**TIDEFALL — the sea eats the board: tactics on islands that sink every round, under a leviathan.**
 Entry for the make.fun bounty **Make the best turn-based tactics game**.
 
-Not another dark dungeon: TIDEFALL is tactics on a dawn archipelago that is
-sinking while you fight on it. Every tile prints its elevation (0–7). The
+Visual-hook rebuild (v2): a storm-dark sea physically eating raised island
+slabs, tiles that drown next round hatched blood-red, hooded weapon-bearing
+figures, and a giant Mother of Tides breaching beside the last gold hill.
+TIDEFALL is tactics on an archipelago that is sinking while you fight on it. Every tile prints its elevation (0–7). The
 tide starts at level 1 and rises +1 every round — elevation equal to the
 tide is shallow water, below it is deep and drowns anyone who cannot swim,
 bridges survive one extra level and then break. High ground is not a static

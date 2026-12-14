@@ -252,29 +252,30 @@ function setupShot(name) {
              'Stormbow holds elevation 6: +1 range, +2 damage.'];
     app.message = '⚠ The Mother of Tides telegraphs her slam a round ahead — red means move.';
     refresh(); app.inspect = boss; app.forecast = { att: sun, def: boss, f: forecast(s, sun, boss) };
-    app.moveCells = reachable(s, sun); app.targets = targetsFrom(s, sun);
+    app.moveCells = null; app.targets = targetsFrom(s, sun);
     return;
   }
-  // cover: mid-game Drowning Market, tide 3, bridges going under, forecast open
-  app.mode = 'campaign'; startBattle('m05');
-  const s = app.battle; s.tide = 3; s.round = 4; app.lastTide = 3;
+  // cover (v2 visual hook): the finale moment — Mother of Tides breaching beside
+  // the last gold hill at tide 4, slam telegraphed, hero forecast open. The
+  // first screenshot must read in 2s as "the sea is eating the board".
+  app.mode = 'campaign'; startBattle('m12');
+  const s = app.battle; s.tide = 4; s.round = 6; app.lastTide = 4;
+  const boss = alive(s).find(u => u.boss); boss.x = boss.px = 7; boss.y = boss.py = 3; boss.hp = 31;
   const players = alive(s).filter(u => u.side === 'player');
-  const spots = [[5,3],[4,5],[3,5],[7,5],[8,6],[6,4]];
-  players.forEach((u, i) => { u.x = u.px = spots[i][0]; u.y = u.py = spots[i][1]; u.hp = Math.round(u.maxHp * (0.6 + i * 0.06)); });
-  const bow = alive(s).find(u => u.cls === 'stormbow' && u.side === 'enemy');
-  bow.hp = 13;
-  const foeMender = alive(s).find(u => u.cls === 'mender' && u.side === 'enemy');
-  foeMender.x = foeMender.px = 9; foeMender.y = foeMender.py = 2;
+  const spots = [[6,3],[5,2],[5,4],[4,3],[6,5],[3,4]];
+  players.forEach((u, i) => { u.x = u.px = spots[i][0]; u.y = u.py = spots[i][1]; u.hp = Math.round(u.maxHp * (0.5 + i * 0.08)); });
+  s.telegraph = [{ name: 'Tidal Slam', dmg: 10, bossId: boss.id,
+    cells: [5,6,7].flatMap(x => [4,5,6].map(y => ({ x, y }))) }];
   const sun = players[0];
-  sun.x = sun.px = 8; sun.y = sun.py = 2; // flanked onto the gold isle, bow in reach
-  s.log = ['Round 4 — the tide rises to level 3. Bridges break next round.',
-           'Tidecaller raises the local tide under the Warden.',
-           'Reefguard holds the shallows: +4 DEF while wet.'];
-  s.queue = [sun.id, ...s.queue.filter(id => id !== sun.id)]; s.qi = 0;
-  app.message = 'Round 4: the market bridges are going under. Seize the gold before elevation 4 floods.';
+  s.log = ['Round 6 — tide level 4. Elevation 3 drowns NOW.',
+           'MOTHER OF TIDES telegraphs Tidal Slam — red tiles die next round.',
+           'Sunlancer holds the last gold tile. Downhill: +3 damage.'];
+  s.queue = [sun.id, boss.id, ...s.queue.filter(id => id !== sun.id && id !== boss.id)]; s.qi = 0;
+  app.message = '⚠ Tide 4: the red-hatched tiles drown next round. Kill her from the gold, or swim.';
   refresh();
-  app.forecast = { att: sun, def: bow, f: forecast(s, sun, bow) };
+  app.forecast = { att: sun, def: boss, f: forecast(s, sun, boss) };
   app.inspect = null;
+  app.moveCells = null; app.targets = targetsFrom(s, sun);
 }
 
 // ---- main loop ---------------------------------------------------------------
