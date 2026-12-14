@@ -250,28 +250,30 @@ function setupShot(name) {
     s.log = ['MOTHER OF TIDES telegraphs Tidal Slam — it lands next round.',
              'Round 5 — the tide rises to level 3. Elevation 2 drowns.',
              'Stormbow holds elevation 6: +1 range, +2 damage.'];
-    app.message = '⚠ The Mother of Tides telegraphs her slam a round ahead — red means move.';
+    app.message = '💦 The Mother of Tides telegraphs her splash a round ahead — coral means move!';
     refresh(); app.inspect = boss; app.forecast = { att: sun, def: boss, f: forecast(s, sun, boss) };
     app.moveCells = null; app.targets = targetsFrom(s, sun);
     return;
   }
-  // cover (v2 visual hook): the finale moment — Mother of Tides breaching beside
-  // the last gold hill at tide 4, slam telegraphed, hero forecast open. The
-  // first screenshot must read in 2s as "the sea is eating the board".
+  // cover (v3 BRIGHT hook): the finale moment in sunshine — the friendly
+  // Mother of Tides splashing in beside the last golden peak at tide 4,
+  // candy squad holding the high tiles, foam-badge tiles sinking around
+  // them, splash telegraphed down the south slope, hero forecast open.
+  // First screenshot must read in 2s: "sunny tactics, the tide is rising!"
   app.mode = 'campaign'; startBattle('m12');
   const s = app.battle; s.tide = 4; s.round = 6; app.lastTide = 4;
   const boss = alive(s).find(u => u.boss); boss.x = boss.px = 7; boss.y = boss.py = 3; boss.hp = 31;
   const players = alive(s).filter(u => u.side === 'player');
-  const spots = [[6,3],[5,2],[5,4],[4,3],[6,5],[3,4]];
+  const spots = [[6,3],[5,3],[6,2],[5,4],[4,3],[6,5]];
   players.forEach((u, i) => { u.x = u.px = spots[i][0]; u.y = u.py = spots[i][1]; u.hp = Math.round(u.maxHp * (0.5 + i * 0.08)); });
   s.telegraph = [{ name: 'Tidal Slam', dmg: 10, bossId: boss.id,
-    cells: [5,6,7].flatMap(x => [4,5,6].map(y => ({ x, y }))) }];
+    cells: [5,6,7].flatMap(x => [5,6,7].map(y => ({ x, y }))) }];
   const sun = players[0];
-  s.log = ['Round 6 — tide level 4. Elevation 3 drowns NOW.',
-           'MOTHER OF TIDES telegraphs Tidal Slam — red tiles die next round.',
-           'Sunlancer holds the last gold tile. Downhill: +3 damage.'];
+  s.log = ['Round 6 — tide level 4. Coral ① tiles sink next round!',
+           'MOTHER OF TIDES splashes in — coral tiles get slammed!',
+           'Sunlancer holds the golden peak. Downhill: +3 damage.'];
   s.queue = [sun.id, boss.id, ...s.queue.filter(id => id !== sun.id && id !== boss.id)]; s.qi = 0;
-  app.message = '⚠ Tide 4: the red-hatched tiles drown next round. Kill her from the gold, or swim.';
+  app.message = '🌊 Tide 4: tiles with a coral ① badge sink next round. Splash her from the gold peak!';
   refresh();
   app.forecast = { att: sun, def: boss, f: forecast(s, sun, boss) };
   app.inspect = null;
